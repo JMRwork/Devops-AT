@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: ufology
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+      - name: redis-memcache
+        image: redis:alpine
+        ports:
+        - containerPort: 6379
+        readinessProbe:
+              exec:
+                command: ["redis-cli", "ping"]
+              initialDelaySeconds: 10
+              periodSeconds: 10
+              failureThreshold: 3

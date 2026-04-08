@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: ufology
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: zemenez/ufotracker:1.0.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: POSTGRES_USER
+              value: "postgres"
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: ufology-secret
+                  key: DB_PASSWORD
+            - name: POSTGRES_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: ufology-config
+                  key: DB_NAME
+          args:
+            [
+              "--spring.datasource.url=jdbc:postgresql://postgres:5432/$(POSTGRES_DB)",
+              "--spring.redis.host=redis",
+            ]

@@ -1,0 +1,16 @@
+name: Maven CI
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Simular build com Maven
+        run: echo "mvn clean install"

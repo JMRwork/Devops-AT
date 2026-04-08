@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ufology-config
+  namespace: ufology
+data:
+  DB_NAME: "ufology"
